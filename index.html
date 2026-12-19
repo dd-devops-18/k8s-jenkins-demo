@@ -5,13 +5,15 @@
   <title>k8s-jenkins-demo</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 40px; background: #0f172a; color: #e2e8f0; }
-    .card { max-width: 560px; padding: 24px; border-radius: 10px; background: #1e293b; border: 1px solid #334155; }
-    code { color: #38bdf8; }
+    .card { max-width: 560px; padding: 24px; border-radius: 10px; background: #1e293b; border: 2px solid #10b981; }
+    code { color: #34d399; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #064e3b; color: #6ee7b7; font-size: 13px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Jenkins to Kubernetes CI/CD Demo</h1>
+    <span class="badge">v2 · Auto-Deployed via Poll SCM</span>
+    <h1>Jenkins to Kubernetes CI/CD Demo (v2)</h1>
     <p>App: <code>k8s-jenkins-demo</code></p>
     <p>Build Tag: <code>__BUILD_TAG__</code></p>
     <p>Namespace: <code>jenkins-demo</code> | Host: <code>jenkins-demo.local</code></p>
