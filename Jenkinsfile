@@ -47,8 +47,12 @@ pipeline {
                 )]) {
                     sh '''#!/usr/bin/env bash
                         set -euo pipefail
-                        AUTH_FILE="/tmp/podman-auth-${BUILD_NUMBER}.json"
-                        (umask 077 && : > "${AUTH_FILE}")
+                        AUTH_DIR="/tmp/podman-auth-${BUILD_NUMBER}"
+                        rm -rf "${AUTH_DIR}"
+                        umask 077
+                        mkdir -m 700 "${AUTH_DIR}"
+                        AUTH_FILE="${AUTH_DIR}/auth.json"
+                        trap 'rm -rf "${AUTH_DIR}"' EXIT
                         printf '%s' "${DOCKER_PASS}" | podman login docker.io \
                           -u "${DOCKER_USER}" \
                           --password-stdin \
@@ -81,7 +85,7 @@ pipeline {
     post {
         always {
             sh '''#!/usr/bin/env bash
-                rm -f "/tmp/podman-auth-${BUILD_NUMBER}.json" || true
+                rm -rf "/tmp/podman-auth-${BUILD_NUMBER}" || true
                 if [ -n "${IMAGE_TAG:-}" ]; then
                     podman rmi "${IMAGE_REPO}:${IMAGE_TAG}" >/dev/null 2>&1 || true
                 fi
