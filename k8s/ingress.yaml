@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-web-ingress
+  namespace: jenkins-demo
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: jenkins-demo.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: demo-web-svc
+                port:
+                  number: 80
